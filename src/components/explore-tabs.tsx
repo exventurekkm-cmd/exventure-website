@@ -4,15 +4,15 @@ import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent } from 
 
 type Tab = { id: string; label: string; content: ReactNode };
 
-export function ExploreTabs({ tabs, label, dark = false, panelClass }: {
-  tabs: Tab[]; label: string; dark?: boolean; panelClass: string;
+export function ExploreTabs({ tabs, label, dark = false, panelClass, defaultTabId = tabs[0].id }: {
+  tabs: Tab[]; label: string; dark?: boolean; panelClass: string; defaultTabId?: string;
 }) {
-  const [selected, setSelected] = useState(tabs[0].id);
+  const [selected, setSelected] = useState(defaultTabId);
   const buttons = useRef<(HTMLAnchorElement | null)[]>([]);
   useEffect(() => {
     const readHash = () => {
       const id = location.hash.slice(1);
-      setSelected(tabs.find(tab => tab.id === id)?.id ?? tabs[0].id);
+      setSelected(tabs.find(tab => tab.id === id)?.id ?? defaultTabId);
     };
     readHash();
     window.addEventListener("hashchange", readHash);
@@ -23,7 +23,7 @@ export function ExploreTabs({ tabs, label, dark = false, panelClass }: {
       window.removeEventListener("popstate", readHash);
       window.removeEventListener("pageshow", readHash);
     };
-  }, [tabs]);
+  }, [tabs, defaultTabId]);
   function choose(index: number) {
     const tab = tabs[index];
     setSelected(tab.id);

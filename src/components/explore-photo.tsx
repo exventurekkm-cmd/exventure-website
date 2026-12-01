@@ -37,7 +37,7 @@ export function ExplorePhoto({
   }, [photo.large]);
 
   return <img ref={element} key={photo.large} src={photo.large}
-    srcSet={`${photo.small} ${photo.width / 2}w, ${photo.large} ${photo.width}w`}
+    srcSet={`${photo.small} ${photo.smallWidth ?? photo.width / 2}w, ${photo.large} ${photo.width}w`}
     sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt} decoding="async"
     loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} />;
 }
