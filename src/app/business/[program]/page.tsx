@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { companyPrograms } from "@/lib/company-profile";
 import { fields, inquiryHref } from "@/lib/explore";
-import { programPhotos } from "@/lib/field-photos";
+import { programPhotos, type FieldPhoto } from "@/lib/field-photos";
 import { publicActivities } from "@/lib/public-activities";
 import { ActivityRows, Breadcrumb } from "@/components/explore-parts";
 import { ExplorePhoto } from "@/components/explore-photo";
@@ -22,6 +22,7 @@ export async function generateMetadata(props: Props) {
 export default async function ProgramPage(props: Props) {
   const p = await readProgram(props);
   const field = fields.find(f => f.id === p.field)!;
+  const photo: FieldPhoto = programPhotos[p.photo];
   const related = publicActivities.filter(a => a.programStep === p.step);
   return <main id="main" tabIndex={-1}>
     <header className="program-cover"><div className="wrap">
@@ -30,7 +31,13 @@ export default async function ProgramPage(props: Props) {
         <p className="program-meta">{field.label}{p.label !== p.name && <span>{p.name}</span>}</p>
         <h1>{p.label}</h1><p className="intro">{p.description}</p>
         <Link className="action" href={inquiryHref(p.slug)}>이 프로그램 문의</Link>
-      </div><figure className="program-media"><ExplorePhoto photo={programPhotos[p.photo]} priority /></figure></div>
+      </div><figure>
+        <div className="program-media"><ExplorePhoto photo={photo} priority /></div>
+        {photo.credit && <figcaption className="program-photo-credit">
+          <a href={photo.credit.sourceUrl}>{photo.credit.title}</a> · {photo.credit.photographer}
+          {" · "}<a href={photo.credit.licenseUrl}>{photo.credit.license}</a> · {photo.credit.changes}
+        </figcaption>}
+      </figure></div>
     </div></header>
     <section className="wrap detail-band"><h2>지원 내용</h2><ul className="support-list">{p.items.map(line => <li key={line}>{line}</li>)}</ul></section>
     {!!related.length && <section className="light-band"><div className="wrap detail-band"><h2>관련 활동</h2><ActivityRows records={related} /></div></section>}

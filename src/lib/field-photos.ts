@@ -4,29 +4,38 @@ import type { PublicActivity } from "./public-activities";
 export type FieldPhoto = {
   large: string;
   small: string;
+  smallWidth?: number;
   width: number;
   height: number;
   alt: string;
+  credit?: {
+    title: string;
+    sourceUrl: string;
+    photographer: string;
+    license: string;
+    licenseUrl: string;
+    changes: string;
+  };
 };
 
 export const homePhotos = {
   education: {
-    large: "/photos/home/education-1440.webp",
-    small: "/photos/home/education-720.webp",
-    width: 1440, height: 810,
-    alt: "주황색 부스에 둘러앉아 자료를 들고 대화하는 시군청년혁신가 워크숍 참가자들",
+    large: "/photos/event-wide-2026/pangyo-startup-launch-1360.webp",
+    small: "/photos/event-wide-2026/pangyo-startup-launch-720.webp",
+    smallWidth: 720, width: 1360, height: 765,
+    alt: "판교 창업존의 객석을 가득 채운 참가자들 너머로 모두의 창업 2기 출범식의 파란 무대가 보인다.",
   },
   product: {
-    large: "/photos/home/product-1600.webp",
-    small: "/photos/home/product-800.webp",
-    width: 1600, height: 900,
-    alt: "수원대 WoW! 창업축제 모의투자 부스에서 참가자가 안내를 받으며 자료를 살펴보는 모습",
+    large: "/photos/event-wide-2026/daegu-field-dive-1440.webp",
+    small: "/photos/event-wide-2026/daegu-field-dive-800.webp",
+    smallWidth: 800, width: 1440, height: 810,
+    alt: "대구 필드 다이브 참가자들이 사람과 로봇의 손이 그려진 벽을 따라 한국로봇산업진흥원 전시 공간으로 들어간다.",
   },
   global: {
-    large: "/photos/home/global-1600.webp",
-    small: "/photos/home/global-800.webp",
+    large: "/photos/event-wide-2026/dream-mall-atrium-1600.webp",
+    small: "/photos/event-wide-2026/dream-mall-atrium-800.webp",
     width: 1600, height: 900,
-    alt: "대만 TASS 박람회에서 기술 전시 부스를 둘러보는 관람객들",
+    alt: "대만 가오슝 드림몰 중앙 홀에 색색의 깃발이 걸려 있고, 에스컬레이터 아래 전시 부스 사이로 관람객이 지나간다.",
   },
 } satisfies Record<Program["field"], FieldPhoto>;
 
@@ -62,10 +71,18 @@ export const programPhotos = {
     alt: "수원대 WoW! 스타트업 페스타에서 무대의 우수기업 사례 발표를 듣는 청중",
   },
   global: {
-    large: "/photos/programs/global-1500.webp",
-    small: "/photos/programs/global-750.webp",
-    width: 1500, height: 1000,
-    alt: "대만 TASS 박람회 중앙대학교 전시 부스에서 방문객에게 진열된 제품을 소개하는 모습",
+    large: "/photos/event-wide-2026/lisbon-web-summit-1920.webp",
+    small: "/photos/event-wide-2026/lisbon-web-summit-800.webp",
+    smallWidth: 800, width: 1920, height: 1080,
+    alt: "리스본 웹서밋 개막식에서 주황색과 초록색 조명이 켜진 무대 위로 로봇들이 퍼포먼스를 펼친다.",
+    credit: {
+      title: "2026 리스본 웹서밋 개막식",
+      sourceUrl: "https://www.flickr.com/photos/websummit/55643479995/",
+      photographer: "Shauna Clinton/Web Summit via Sportsfile",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      changes: "가로 크롭·크기 조정·WebP 변환",
+    },
   },
 } satisfies Record<Program["photo"], FieldPhoto>;
 

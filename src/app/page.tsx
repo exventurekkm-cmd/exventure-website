@@ -14,11 +14,13 @@ export const metadata = {
   title: { absolute: "엑스벤처 | 창업·사업화 프로그램" },
 };
 
+const openingField = "global";
+
 export default function Home() {
   return <main id="main" tabIndex={-1}>
     <section className="explore-cover" id="programs"><div className="wrap">
       <div className="heading-line home-title"><h1>창업·사업화 프로그램</h1><p>기업·기관의 목표와 참여 대상에 맞춰 운영합니다.</p></div>
-      <ExploreTabs label="지원 분야" dark panelClass="field-panel" tabs={fields.map((field, index) => ({
+      <ExploreTabs label="지원 분야" dark panelClass="field-panel" defaultTabId={`field-${openingField}`} tabs={fields.map(field => ({
         id: "field-" + field.id, label: field.label, content: <>
           <div className="field-offers">{companyPrograms.filter(p => p.field === field.id).map(p =>
             <article key={p.slug}><h2><Link className="title-link" href={programHref(p)}>{p.label}{p.name !== p.label && <span className="code">{p.name}</span>}</Link></h2>
@@ -26,7 +28,7 @@ export default function Home() {
           )}<Link className="action" href={inquiryHref("field-" + field.id)}>이 분야 문의</Link></div>
           <div className="field-media">
             {/* A 16:9 photo covers at least 462px of panel height on desktop. */}
-            <ExplorePhoto photo={homePhotos[field.id]} priority={index === 0} sizes="(max-width: 760px) 92vw, 840px" />
+            <ExplorePhoto photo={homePhotos[field.id]} priority={field.id === openingField} sizes="(max-width: 760px) 92vw, 840px" />
           </div>
         </>,
       }))} />

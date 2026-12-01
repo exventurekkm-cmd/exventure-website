@@ -102,6 +102,7 @@ button:disabled { color: #68747e; background: var(--paper); border-color: var(--
   display: grid; grid-template-columns: 1fr 1fr; min-height: 462px;
   overflow: hidden; border-radius: var(--radius); background: #fff; color: var(--ink);
 }
+#field-global { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .field-offers {
   padding: clamp(25px, 2.3vw, 36px) clamp(26px, 3vw, 45px);
   display: flex; flex-direction: column; justify-content: center; align-items: start;
@@ -175,6 +176,8 @@ time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums;
 .program-lead .intro { max-width: 30em; }
 .program-lead .action { margin-top: 28px; }
 .program-media { min-height: clamp(230px, 23vw, 335px); border-radius: var(--radius); }
+.program-photo-credit { margin-top: 8px; font-size: 13px; line-height: 1.6; }
+.program-photo-credit a { text-decoration: underline; text-underline-offset: .18em; }
 .about-statement { margin-bottom: 16px; font-size: clamp(21px, 2.2vw, 31px); letter-spacing: -.04em; line-height: 1.5; }
 .support-list { border-top: 1px solid #9ba5ac; }
 .support-list li { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding: 20px 0; font-size: clamp(17px, 1.55vw, 23px); font-weight: 550; }
