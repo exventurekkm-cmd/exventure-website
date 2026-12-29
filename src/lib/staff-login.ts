@@ -10,6 +10,8 @@ export function staffReturnPath(value: unknown): string {
       || /%(?![0-9a-f]{2})|%(?:0[0-9a-f]|1[0-9a-f]|7f)/i.test(value) || fields.some(field => field.includes("%") && !field.startsWith("q="))) return "/";
   }
   if (value === "/consulting" || value === "/consulting/") return "/consulting";
+  // The draw login can return only to the operator page, optionally for one event.
+  if (/^\/draw(?:\?event=[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12})?$/.test(value)) return value;
   const allowed = /^\/(?:$|roadmap(?:\/|\?|$)|workspace(?:\/|\?|$)|assignments(?:\/|\?|$)|companies(?:\/|\?|$)|mentoring(?:\/|\?|$)|modoo(?:\/|\?|$)|business-plan(?:\?|$)|buyer-bridge(?:\/|\?|$)|research(?:\/|\?|$))/;
   if (!allowed.test(value)) return "/";
   const url = new URL(value, "https://workspace.exventure.co.kr");
