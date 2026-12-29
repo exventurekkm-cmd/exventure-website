@@ -5,6 +5,7 @@ export type FieldPhoto = {
   large: string;
   small: string;
   smallWidth?: number;
+  mobileAvif?: string;
   width: number;
   height: number;
   alt: string;
@@ -34,6 +35,7 @@ export const homePhotos = {
   global: {
     large: "/photos/event-wide-2026/dream-mall-atrium-1600.webp",
     small: "/photos/event-wide-2026/dream-mall-atrium-800.webp",
+    mobileAvif: "/photos/event-wide-2026/dream-mall-atrium-800.avif",
     width: 1600, height: 900,
     alt: "대만 가오슝 드림몰 중앙 홀에 색색의 깃발이 걸려 있고, 에스컬레이터 아래 전시 부스 사이로 관람객이 지나간다.",
   },
