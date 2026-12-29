@@ -22,6 +22,12 @@ export function ExplorePhoto({
     let timer: ReturnType<typeof setTimeout> | undefined;
     function scheduleRetry() {
       if (!node || timer !== undefined || attempts >= 2) return;
+      const source = node.closest("picture")?.querySelector("source");
+      if (source?.hasAttribute("srcset")) {
+        // If the AVIF cannot be decoded or fetched, retry the original WebP.
+        source.removeAttribute("srcset");
+        return;
+      }
       const url = new URL(node.currentSrc || node.src);
       url.searchParams.set("image_retry", String(++attempts));
       timer = setTimeout(() => {
@@ -36,8 +42,13 @@ export function ExplorePhoto({
     return () => { clearTimeout(timer); node.removeEventListener("error", scheduleRetry); };
   }, [photo.large]);
 
-  return <img ref={element} key={photo.large} src={photo.large}
+  const image = <img ref={element} key={photo.large} src={photo.large}
     srcSet={`${photo.small} ${photo.smallWidth ?? photo.width / 2}w, ${photo.large} ${photo.width}w`}
     sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt} decoding="async"
     loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} />;
+  if (!photo.mobileAvif) return image;
+  return <picture key={photo.large}>
+    <source media="(max-width: 760px)" type="image/avif" srcSet={photo.mobileAvif} />
+    {image}
+  </picture>;
 }
